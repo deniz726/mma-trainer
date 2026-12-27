@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MMA Trainer</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0c0a0b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MMA Trainer">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0a0b;--ink:#f6f1ee;--sub:#b9aeab;--line:#3a2a29;--soft:#1b1516;--red:#ff3b28;--hot:#ffd9d2;--brush:"Permanent Marker",Impact,"Arial Narrow",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 16px/1.45 Barlow,system-ui,sans-serif;background:#0c0a0b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='64'%3E%3Cg fill='%23151112' stroke='%23080607' stroke-width='3'%3E%3Cpath d='M0 0h60v32H0zM60 0h60v32H60zM-30 32h60v32h-60zM30 32h60v32H30zM90 32h60v32H90z'/%3E%3C/g%3E%3C/svg%3E")}
+h1,h2,p{margin:0}
+h1{font:400 34px/1.1 var(--brush);transform:skewX(-7deg);transform-origin:0 100%;color:#fff;text-shadow:0 0 2px #fff,0 0 12px var(--red),0 0 26px var(--red)}
+button{font:inherit;font-weight:700;color:inherit;background:var(--soft);border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:0 14px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:disabled{opacity:.4}
+.red{background:var(--red);border-color:var(--red);color:#1a0503;font-weight:800}
+a{color:var(--hot)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:680px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom))}
+.sub{color:var(--sub);margin-top:8px}
+.tech{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 16px;margin-top:12px;background:#0a0708e8;border:2px solid var(--red);border-radius:4px;box-shadow:0 0 12px #ff3b2855}
+.tech b{display:block;font:400 24px/1.15 var(--brush);color:#fff;text-shadow:0 0 9px #ff5a47}
+.tech span{display:block;color:var(--sub);font-weight:500;margin-top:3px}
+.tech em{font-style:normal;font-size:14px;color:var(--hot);text-align:right}
+#view{padding-top:env(safe-area-inset-top)}
+.head{display:flex;align-items:center;gap:12px;padding:8px 12px;max-width:680px;margin:auto}
+.head h2{font-size:20px;font-weight:800}
+.vid{position:sticky;top:env(safe-area-inset-top);z-index:2;background:#000;border-block:2px solid var(--red);box-shadow:0 0 18px #ff3b2866}
+.vid>div{max-width:680px;margin:auto;aspect-ratio:16/9;min-height:200px}
+.vid iframe{display:block;width:100%;height:100%;border:0}
+.body{max-width:680px;margin:auto;padding:12px 16px calc(36px + env(safe-area-inset-bottom))}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ctl button{padding:0 6px}
+.ctl [aria-pressed=true]{border-color:var(--red);background:#2a1614}
+.msg{border:2px solid #ffb02e;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-weight:600;background:#1b1516}
+.step{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start;width:100%;text-align:left;padding:13px 14px;margin-top:10px;font-weight:600;font-size:17px;line-height:1.35}
+.step i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;border:2px solid var(--red);color:var(--hot)}
+.step small{display:block;color:var(--sub);font-size:14px;margin-top:3px}
+.step[aria-current=step]{border-color:var(--red);background:#2a1614;box-shadow:0 0 12px #ff3b2866}
+.step[aria-current=step] i{background:var(--red);color:#1a0503}
+.wide{width:100%;margin-top:14px}
+.sec{margin-top:24px}.sec h2{font-size:19px;font-weight:800}.sec ul{margin:8px 0 0;padding-left:20px}.sec li{margin:5px 0}
+.mark{border:2px solid var(--red);border-radius:14px;background:#1b1112;padding:14px;margin-top:14px}
+.mark h2{font-size:19px;font-weight:800}.mark p{margin-top:4px}
+.mark .set{width:100%;min-height:60px;font-size:19px;margin:12px 0 10px}
+.adj{display:grid;grid-template-columns:minmax(0,1fr) 46px 74px 46px;gap:6px;align-items:center;margin-top:8px;font-weight:700}
+.adj button{padding:0}.adj output{text-align:center;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+textarea{width:100%;height:96px;margin-top:10px;background:#0f0b0c;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px;font:16px/1.4 ui-monospace,monospace}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<main class="wrap" id="home">
+<h1>MMA Trainer</h1>
+<p class="sub">Testversion mit 5 Techniken</p>
+<div id="list"></div>
+<button class="wide" id="copy">Alle markierten Stellen kopieren</button>
+<p class="sub" id="copyinfo">Schick den kopierten Text an Claude, dann baue ich die Stellen fest ein.</p>
+<textarea id="copytext" readonly hidden aria-label="Markierte Stellen"></textarea>
+</main>
+
+<section id="view" hidden>
+<div class="head"><button id="back" aria-label="Zurück zur Liste">Zurück</button><h2 id="name"></h2></div>
+<div class="vid"><div id="slot"></div></div>
+<div class="body">
+<div class="msg" id="msg" role="status" hidden></div>
+<div class="ctl"><button id="play">Abspielen</button><button id="slow" aria-pressed="false">Zeitlupe</button><button id="whole" aria-pressed="true">Ganzes Video</button></div>
+<div id="steps"></div>
+<button class="wide" id="markbtn">Steps im Video markieren</button>
+<div class="mark" id="mark" hidden>
+<h2 id="mh"></h2><p id="mt"></p>
+<button class="red set" id="set"></button>
+<div class="ctl"><button id="b3">3 s zurück</button><button id="f3">3 s vor</button><button id="undo">Rückgängig</button></div>
+<div id="adj"></div>
+<div class="two"><button id="reset">Neu anfangen</button><button class="red" id="done">Fertig</button></div>
+</div>
+<div class="sec"><h2>Typische Fehler</h2><ul id="err"></ul></div>
+</div>
+</section>
+
+<script>
+{
+// Techniken. m = fest eingebaute Stellen in Sekunden: Start je Step, danach das Ende. Leer = noch nicht markiert.
+const T=[
+{id:'jab',n:'Jab',k:'Striking',v:'Os2s_Kya3_o',m:[],s:['Aus der Deckung, ohne auszuholen.','Vorderer Fuß und linke Faust gehen zusammen nach vorne. Faust dreht sich erst am Ende ein.','Auf dem gleichen Weg zurück an die Wange und raus aus der Distanz.'],e:['Rechte Hand fällt beim Schlagen.','Ellbogen geht vorher raus, der Gegner sieht ihn kommen.','Stehen bleiben nach dem Schlag.']},
+{id:'lowkick',n:'Low Kick',k:'Striking',v:'roxv9fKFvbU',m:[],s:['Mit einem Jab die Augen nach oben holen.','Vorderen Fuß schräg nach außen setzen, Hüfte reindrehen, mit dem Schienbein über seinem Knie treffen.','Bein zurück, Hände hoch, Winkel wechseln.'],e:['Mit dem Fuß treffen statt mit dem Schienbein.','Ohne Vorbereitung kicken: Er checkt oder fängt das Bein.','Schlaghand fällt komplett runter.']},
+{id:'double',n:'Double Leg',k:'Takedown',v:'MLpmTrMzVJ0',m:[],s:['Mit dem Jab seine Hände hochholen.','Level wechseln: Knie beugen, Rücken gerade, Augen nach vorne.','Vorderer Fuß tief zwischen seine Beine, Kopf an seine Seite, Hände hinter beide Knie.','Knie zu dir ziehen, mit der Schulter weiterlaufen. Nicht stehen bleiben.','Landen, Druck drauf, sofort die Position sichern.'],e:['Aus zu großer Distanz schießen.','Kopf nach unten: Das ist eine Einladung zur Guillotine.','Auf den Knien stehen bleiben.']},
+{id:'scissor',n:'Scissor Sweep',k:'BJJ, White Belt',v:'RWSnS3fp4O8',m:[],s:['Seinen rechten Arm und den Nacken kontrollieren.','Hüfte raus auf die Seite. Oberes Schienbein quer vor seinen Bauch, unteres Bein flach neben sein Knie.','Zu dir ziehen, dann Schere: oben schieben, unten wegziehen. Er fällt über den kontrollierten Arm.','Mitrollen und oben in der Mount ankommen.'],e:['Sein Gewicht nicht vorher auf dich ziehen.','Den Arm loslassen, auf den er fallen soll.','Flach auf dem Rücken bleiben.']},
+{id:'rnc',n:'Rear Naked Choke',k:'BJJ, White Belt',v:'8tdVE2zgjXw',m:[],s:['Beine als Haken innen an seine Oberschenkel. Ein Arm über die Schulter, einer unter der Achsel.','Seine Hand wegziehen, Arm tief unter das Kinn schieben. Dein Ellbogen liegt vor seinem Kinn.','Hand auf den eigenen Bizeps, andere Hand hinter seinen Kopf. Brust raus, langsam zudrücken. Beim Abklopfen sofort loslassen.'],e:['Über das Kinn drücken statt am Hals.','Füße vor seinem Bauch kreuzen: Da gibt es einen Fußhebel.','Mit den Armen ziehen, statt den Rücken zu strecken.']}
+];
+const $=i=>document.getElementById(i),KEY='mma-marks-v1';
+let M={};try{M=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(M))}catch{say('Dein Browser speichert gerade nichts. Kopier die Stellen, bevor du die Seite schließt.')}};
+const marks=t=>M[t.id]||t.m;
+const fmt=x=>Math.floor(x/60)+':'+(x%60).toFixed(1).padStart(4,'0').replace('.',',');
+const say=h=>{$('msg').textContent=h||'';$('msg').hidden=!h};
+let cur=null,P=null,ok=false,step=-1,last=0,slow=false,marking=false,api=null;
+
+const loadApi=()=>api||(api=new Promise((res,rej)=>{
+  window.onYouTubeIframeAPIReady=res;
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{api=null;rej()};document.head.append(s)}));
+
+function home(){
+  $('list').innerHTML=T.map((t,i)=>{const c=Math.min(marks(t).length,t.s.length);return `<button class="tech" data-i="${i}"><div><b>${t.n}</b><span>${t.k}</span></div><em>${c<t.s.length?c+' von '+t.s.length+' Steps<br>markiert':'Steps fertig'}</em></button>`}).join('');
+  $('copy').disabled=!Object.values(M).some(a=>a.length);
+}
+function open(t){
+  cur=t;step=-1;marking=false;ok=false;slow=false;say('');
+  $('home').hidden=true;$('view').hidden=false;scrollTo(0,0);
+  $('name').textContent=t.n;$('err').innerHTML=t.e.map(x=>`<li>${x}</li>`).join('');
+  draw();
+  const d=document.createElement('div');$('slot').replaceChildren(d);
+  if(location.protocol==='file:'){say('YouTube läuft nur, wenn die Seite im Internet liegt. Lade die Datei zuerst hoch.');return}
+  loadApi().then(()=>{if(cur!==t)return;
+    P=new YT.Player(d,{width:'100%',height:'100%',videoId:t.v,playerVars:{playsinline:1,rel:0,origin:location.origin},events:{
+      onReady:()=>{if(cur===t){ok=true;draw()}},
+      onStateChange:e=>{if(cur!==t)return;$('play').textContent=e.data===1||e.data===3?'Pause':'Abspielen';if(e.data===0&&step>=0)go(step)},
+      onError:e=>{if(cur!==t)return;const c=e.data;say(c===101||c===150?'Dieser Kanal erlaubt das Video nur auf YouTube. Sag Claude Bescheid, dann wird es getauscht.':c===100?'Dieses Video gibt es nicht mehr. Sag Claude Bescheid, dann wird es getauscht.':'YouTube meldet Fehler '+c+'. Schick Claude diese Nummer.')}}});
+  }).catch(()=>say('YouTube lädt nicht. Prüf dein Internet und öffne die Technik nochmal.'));
+}
+function close(){
+  try{P&&P.destroy()}catch{}
+  P=null;cur=null;ok=false;$('slot').replaceChildren();$('view').hidden=true;$('home').hidden=false;home();scrollTo(0,0);
+}
+function draw(){
+  const t=cur,m=marks(t),n=t.s.length;
+  $('steps').hidden=marking;
+  $('steps').innerHTML=t.s.map((x,i)=>`<button class="step" data-s="${i}"${i===step?' aria-current="step"':''}><i>${i+1}</i><div>${x}${m[i]==null?'<small>Noch nicht markiert</small>':''}</div></button>`).join('');
+  $('whole').setAttribute('aria-pressed',step<0);$('slow').setAttribute('aria-pressed',slow);
+  $('markbtn').hidden=marking;$('markbtn').textContent=m.length?'Markierungen ändern':'Steps im Video markieren';
+  $('mark').hidden=!marking;
+  for(const b of['play','slow','whole','set','b3','f3'])$(b).disabled=!ok;
+  if(!marking)return;
+  const k=m.length,all=k>n;
+  $('mh').textContent=all?'Alles markiert':k===n?'Wo ist die Technik zu Ende?':'Step '+(k+1)+' von '+n;
+  $('mt').textContent=all?'Stimmt eine Stelle nicht ganz, schieb sie unten in halben Sekunden.':k===n?'Lass das Video laufen und tippe, wenn der letzte Step vorbei ist. Ohne Ende läuft er bis zum Schluss.':t.s[k];
+  $('set').hidden=all;$('set').textContent=k===n?'Hier ist Schluss':'Step '+(k+1)+' startet hier';
+  $('undo').disabled=$('reset').disabled=!k;
+  $('adj').innerHTML=m.map((x,i)=>{const w=i<n?'Step '+(i+1):'Ende';return `<div class="adj"><span>${w}</span><button data-a="${i}" data-d="-.5" aria-label="${w} früher">−</button><output>${fmt(x)}</output><button data-a="${i}" data-d=".5" aria-label="${w} später">+</button></div>`}).join('');
+}
+function go(i){
+  const m=marks(cur);
+  if(!ok)return;
+  if(m[i]==null){say('Step '+(i+1)+' ist noch nicht markiert. Tippe unten auf „Steps im Video markieren“.');return}
+  say('');step=i;last=m[i];P.seekTo(m[i],true);P.playVideo();draw();
+}
+// Wiederholt den gewählten Step. Wer selbst im Video spult, wird nicht zurückgeholt.
+setInterval(()=>{
+  if(!ok||!P||step<0||marking||P.getPlayerState()!==1)return;
+  const now=P.getCurrentTime(),end=marks(cur)[step+1];
+  if(end!=null&&now>=end&&last<end){last=marks(cur)[step];P.seekTo(last,true)}else last=now;
+},150);
+const put=a=>{M[cur.id]=a;save();draw()};
+const jump=d=>P.seekTo(Math.max(0,P.getCurrentTime()+d),true);
+
+$('list').onclick=e=>{const b=e.target.closest('[data-i]');if(b)open(T[b.dataset.i])};
+$('steps').onclick=e=>{const b=e.target.closest('[data-s]');if(b)go(+b.dataset.s)};
+$('back').onclick=close;
+$('play').onclick=()=>{const s=P.getPlayerState();s===1||s===3?P.pauseVideo():P.playVideo()};
+$('slow').onclick=()=>{slow=!slow;P.setPlaybackRate(slow?.5:1);draw()};
+$('whole').onclick=()=>{step=-1;say('');P.seekTo(0,true);P.playVideo();draw()};
+$('markbtn').onclick=()=>{marking=true;step=-1;say('');draw()};
+$('done').onclick=()=>{marking=false;say('');draw()};
+$('b3').onclick=()=>jump(-3);$('f3').onclick=()=>jump(3);
+$('undo').onclick=()=>put(marks(cur).slice(0,-1));
+$('reset').onclick=()=>put([]);
+$('set').onclick=()=>{
+  const m=marks(cur),x=Math.round(P.getCurrentTime()*10)/10;
+  if(m.length&&x<=m[m.length-1]){say('Diese Stelle liegt vor dem letzten Step. Spul weiter oder tippe auf „Rückgängig“.');return}
+  say('');put([...m,x]);
+};
+$('adj').onclick=e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const m=[...marks(cur)],i=+b.dataset.a,x=Math.round((m[i]+ +b.dataset.d)*10)/10;
+  if(x<0||x<=(m[i-1]??-1)||x>=(m[i+1]??1e9))return;
+  m[i]=x;put(m);if(ok)P.seekTo(x,true);
+};
+$('copy').onclick=async()=>{
+  const x=T.filter(t=>M[t.id]?.length).map(t=>t.id+': '+M[t.id].join(', ')).join('\n');
+  $('copytext').value=x;$('copytext').hidden=false;
+  try{await navigator.clipboard.writeText(x);$('copyinfo').textContent='Kopiert. Schick den Text jetzt an Claude.'}
+  catch{$('copytext').select();$('copyinfo').textContent='Kopieren ging nicht automatisch. Markier den Text unten und kopier ihn selbst.'}
+};
+home();
+}
+</script></body></html>
